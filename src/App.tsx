@@ -36,6 +36,7 @@ import TimePilotIcon from './components/TimePilotIcon';
 import WelcomeOnboarding from './components/WelcomeOnboarding';
 import GuidedTaskInput from './components/GuidedTaskInput';
 import Confetti from './components/Confetti';
+import TimerTestHelper from './components/TimerTestHelper';
 import './utils/test-data-setup'; // Import test data setup for testing
 import { assessAddTaskFeasibility } from './utils/task-feasibility';
 
