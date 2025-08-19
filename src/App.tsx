@@ -1520,13 +1520,14 @@ function App() {
     };
     // Update timer to custom time
     const handleTimerUpdateTime = (newTimeInSeconds: number) => {
+        const newTime = Math.max(0, Math.min(newTimeInSeconds, globalTimer.totalTime));
         setGlobalTimer(prev => ({
             ...prev,
-            currentTime: Math.max(0, Math.min(newTimeInSeconds, prev.totalTime)),
-            // Clear timing state when manually updating time
+            currentTime: newTime,
+            isRunning: false, // Ensure timer is paused when manually updated
             startTime: undefined,
             pausedTime: undefined,
-            lastUpdateTime: undefined
+            lastUpdateTime: performance.now()
         }));
     };
     const handleTimerComplete = (taskId: string, timeSpent: number) => {
