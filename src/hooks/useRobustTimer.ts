@@ -271,3 +271,17 @@ export const resetTimer = (currentTimer: TimerState): TimerState => {
     lastUpdateTime: undefined
   };
 };
+
+/**
+ * Helper function to update timer with new time (for manual editing)
+ */
+export const updateTimerTime = (currentTimer: TimerState, newTimeInSeconds: number): TimerState => {
+  return {
+    ...currentTimer,
+    currentTime: Math.max(0, Math.min(newTimeInSeconds, currentTimer.totalTime)),
+    // Clear timing state when manually updating time
+    startTime: undefined,
+    pausedTime: undefined,
+    lastUpdateTime: undefined
+  };
+};
