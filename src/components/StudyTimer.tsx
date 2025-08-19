@@ -144,7 +144,7 @@ const StudyTimer: React.FC<StudyTimerProps> = ({
 
   const handleTimeInputSubmit = () => {
     const newTimeInSeconds = parseCustomTimeInput(customTimeInput);
-    if (newTimeInSeconds > 0 && newTimeInSeconds <= timer.totalTime) {
+    if (newTimeInSeconds >= 0 && newTimeInSeconds <= timer.totalTime) {
       // Update the timer current time without affecting total time (session duration)
       onTimerUpdateTime(newTimeInSeconds);
       setIsEditingTime(false);
