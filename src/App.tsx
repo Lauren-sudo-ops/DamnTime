@@ -1472,33 +1472,21 @@ function App() {
         if (session?.planDate && session?.sessionNumber) {
             setLastTimedSession({ planDate: session.planDate, sessionNumber: session.sessionNumber });
         }
-        
-        // Initialize timer for this task if it's a new task or different task
-        if (globalTimer.currentTaskId !== task.id) {
-            // Always use session allocatedHours if available, otherwise use task estimatedHours
-            const timeToUse = session?.allocatedHours || task.estimatedHours;
-            setGlobalTimer({
-                isRunning: false,
-                currentTime: Math.floor(timeToUse * 3600),
-                totalTime: Math.floor(timeToUse * 3600),
-                currentTaskId: task.id,
-                startTime: undefined,
-                pausedTime: undefined,
-                lastUpdateTime: undefined
-            });
-        } else if (session?.allocatedHours) {
-            // If same task but different session, update timer to match session duration
-            const timeToUse = session.allocatedHours;
-            setGlobalTimer({
-                isRunning: false,
-                currentTime: Math.floor(timeToUse * 3600),
-                totalTime: Math.floor(timeToUse * 3600),
-                currentTaskId: task.id,
-                startTime: undefined,
-                pausedTime: undefined,
-                lastUpdateTime: undefined
-            });
-        }
+
+        // Always initialize timer for any task selection (new task, different task, or different session)
+        const timeToUse = session?.allocatedHours || task.estimatedHours;
+        const timeInSeconds = Math.floor(timeToUse * 3600);
+
+        // Force reset timer state for new session
+        setGlobalTimer({
+            isRunning: false,
+            currentTime: timeInSeconds,
+            totalTime: timeInSeconds,
+            currentTaskId: task.id,
+            startTime: undefined,
+            pausedTime: undefined,
+            lastUpdateTime: undefined
+        });
     };
 
     // Update handleTimerComplete to set readyToMarkDone for the last-timed session
@@ -1534,7 +1522,11 @@ function App() {
     const handleTimerUpdateTime = (newTimeInSeconds: number) => {
         setGlobalTimer(prev => ({
             ...prev,
-            currentTime: Math.max(0, Math.min(newTimeInSeconds, prev.totalTime))
+            currentTime: Math.max(0, Math.min(newTimeInSeconds, prev.totalTime)),
+            // Clear timing state when manually updating time
+            startTime: undefined,
+            pausedTime: undefined,
+            lastUpdateTime: undefined
         }));
     };
     const handleTimerComplete = (taskId: string, timeSpent: number) => {
