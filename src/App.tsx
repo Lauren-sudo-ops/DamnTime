@@ -3215,6 +3215,8 @@ function App() {
                     />
                 )}
 
+                {/* Timer Test Helper for development */}
+                <TimerTestHelper isVisible={process.env.NODE_ENV === 'development' && activeTab === 'timer'} />
 
             </div>
         </div>
