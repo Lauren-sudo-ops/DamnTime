@@ -147,8 +147,11 @@ const StudyTimer: React.FC<StudyTimerProps> = ({
     if (newTimeInSeconds >= 0 && newTimeInSeconds <= timer.totalTime) {
       // Update the timer current time without affecting total time (session duration)
       onTimerUpdateTime(newTimeInSeconds);
-      setIsEditingTime(false);
-      setCustomTimeInput('');
+      // Small delay to ensure state update completes
+      setTimeout(() => {
+        setIsEditingTime(false);
+        setCustomTimeInput('');
+      }, 50);
     } else {
       // Invalid input - show the total time as maximum
       alert(`Please enter a time between 0 and ${formatCustomTimeInput(timer.totalTime)}`);
